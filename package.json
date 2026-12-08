@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --port 5200 --strictPort",
     "build": "vite build && cp dist/index.html dist/404.html",
-    "preview": "vite preview --port 5200"
+    "preview": "vite preview --port 5200",
+    "deploy": "BASE=/textbook-order-demo/ npm run build && cd dist && touch .nojekyll && rm -rf .git && git init -q -b gh-pages && git add -A && git commit -qm deploy && git push -qf https://github.com/MaShin66/textbook-order-demo.git gh-pages"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
